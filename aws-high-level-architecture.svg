@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1550" viewBox="0 0 2200 1550" role="img" aria-labelledby="title desc">
+<title id="title">DSS Platform – high-level AWS architecture</title>
+<desc id="desc">Architecture diagram showing users, frontend delivery, AWS VPC, ECS Fargate API and worker services using the same dds_app Docker image, PostgreSQL RDS, S3 document storage, ECR, CloudFront, and AWS operational services.</desc>
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#526579"/></marker>
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#2563eb"/></marker>
+  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#0f766e"/></marker>
+  <style>
+    .h1{font:700 40px Arial,sans-serif;fill:#152536}
+    .sub{font:20px Arial,sans-serif;fill:#506174}
+    .region{font:700 25px Arial,sans-serif;fill:#26384a}
+    .section{font:700 22px Arial,sans-serif;fill:#26384a}
+    .title{font:700 21px Arial,sans-serif;fill:#172b3c}
+    .body{font:17px Arial,sans-serif;fill:#25384a}
+    .small{font:15px Arial,sans-serif;fill:#536578}
+    .tiny{font:14px Arial,sans-serif;fill:#536578}
+    .white{fill:#fff}
+    .box{stroke:#8da0b4;stroke-width:2;rx:17;ry:17}
+    .line{stroke:#526579;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .lineblue{stroke:#2563eb;stroke-width:3.5;fill:none;marker-end:url(#arrowBlue)}
+    .linegreen{stroke:#0f766e;stroke-width:3.5;fill:none;marker-end:url(#arrowGreen)}
+    .dash{stroke-dasharray:10 8}
+  </style>
+</defs>
+
+<rect width="2200" height="1550" fill="#f7f9fc"/>
+<text x="65" y="72" class="h1">DSS Platform – High-Level AWS Architecture</text>
+<text x="67" y="108" class="sub">Modular Monolith · jeden backendový codebase/image · samostatné runtime služby API a Worker · AWS managed services</text>
+
+<!-- Users / browser -->
+<rect x="55" y="245" width="300" height="190" fill="#ffffff" stroke="#8da0b4" stroke-width="2.5" rx="18"/>
+<text x="205" y="284" text-anchor="middle" class="title">Používateľ</text>
+<text x="205" y="318" text-anchor="middle" class="body">Webový prehliadač</text>
+<text x="205" y="350" text-anchor="middle" class="small">React + TypeScript SPA</text>
+<text x="205" y="381" text-anchor="middle" class="small">Zamestnanci · vedenie · admin</text>
+
+<!-- AWS region outer -->
+<rect x="395" y="145" width="1750" height="1335" fill="#eef4fb" stroke="#51749b" stroke-width="3" rx="28"/>
+<text x="430" y="190" class="region">AWS Region – EU (výber regiónu otvorený; Frankfurt je kandidát)</text>
+
+<!-- AWS managed services top row -->
+<rect x="445" y="220" width="400" height="185" fill="#ffffff" stroke="#e59b36" stroke-width="2.5" rx="16"/>
+<rect x="445" y="220" width="400" height="43" fill="#fff0d9" rx="16"/>
+<text x="645" y="249" text-anchor="middle" class="title">Frontend delivery</text>
+<text x="470" y="300" class="body" font-weight="bold">Amazon CloudFront</text>
+<text x="470" y="331" class="body">S3 bucket – statické React assety</text>
+<text x="470" y="363" class="small">Private bucket · OAC · HTTPS</text>
+<text x="470" y="389" class="tiny">Frontend nie je backendový kontajner</text>
+
+<rect x="870" y="220" width="320" height="185" fill="#ffffff" stroke="#c084fc" stroke-width="2.5" rx="16"/>
+<rect x="870" y="220" width="320" height="43" fill="#f3e8ff" rx="16"/>
+<text x="1030" y="249" text-anchor="middle" class="title">Container Registry</text>
+<text x="900" y="303" class="title">Amazon ECR</text>
+<text x="900" y="336" class="body">Docker image: <tspan font-weight="bold">dds_app</tspan></text>
+<text x="900" y="368" class="small">Build artifact backendu</text>
+<text x="900" y="390" class="tiny">Verzie image pre ECS deployment</text>
+
+<rect x="1215" y="220" width="885" height="185" fill="#ffffff" stroke="#8da0b4" stroke-width="2.5" rx="16"/>
+<rect x="1215" y="220" width="885" height="43" fill="#e8eef5" rx="16"/>
+<text x="1657" y="249" text-anchor="middle" class="title">AWS prevádzkové a bezpečnostné služby</text>
+<rect x="1245" y="286" width="245" height="85" fill="#f8fafc" stroke="#9aaabc" stroke-width="1.5" rx="12"/>
+<text x="1367" y="320" text-anchor="middle" class="title">Secrets Manager</text>
+<text x="1367" y="348" text-anchor="middle" class="small">Tajomstvá a credentials</text>
+<rect x="1520" y="286" width="245" height="85" fill="#f8fafc" stroke="#9aaabc" stroke-width="1.5" rx="12"/>
+<text x="1642" y="320" text-anchor="middle" class="title">AWS KMS</text>
+<text x="1642" y="348" text-anchor="middle" class="small">Správa šifrovacích kľúčov</text>
+<rect x="1795" y="286" width="275" height="85" fill="#f8fafc" stroke="#9aaabc" stroke-width="1.5" rx="12"/>
+<text x="1932" y="320" text-anchor="middle" class="title">CloudWatch</text>
+<text x="1932" y="348" text-anchor="middle" class="small">Logy · metriky · alarmy</text>
+
+<!-- VPC -->
+<rect x="445" y="445" width="1655" height="720" fill="#f8fbff" stroke="#4776a8" stroke-width="2.5" stroke-dasharray="12 7" rx="24"/>
+<text x="475" y="482" class="section">Amazon VPC – privátna aplikačná a databázová sieť</text>
+
+<!-- Public subnet and ALB -->
+<rect x="475" y="515" width="290" height="245" fill="#fffaf0" stroke="#e7ae52" stroke-width="2" rx="16"/>
+<text x="620" y="550" text-anchor="middle" class="title">Public subnet</text>
+<rect x="500" y="582" width="240" height="135" fill="#ffffff" stroke="#d58b23" stroke-width="2" rx="13"/>
+<text x="620" y="620" text-anchor="middle" class="title">Application Load</text>
+<text x="620" y="648" text-anchor="middle" class="title">Balancer (ALB)</text>
+<text x="620" y="682" text-anchor="middle" class="small">HTTPS vstup pre /api</text>
+
+<!-- DB subnet -->
+<rect x="475" y="790" width="290" height="335" fill="#f0f9ff" stroke="#4b99bf" stroke-width="2" rx="16"/>
+<text x="620" y="827" text-anchor="middle" class="title">Private DB subnet</text>
+<rect x="500" y="860" width="240" height="225" fill="#ffffff" stroke="#2783ae" stroke-width="2" rx="13"/>
+<text x="620" y="900" text-anchor="middle" class="title">Amazon RDS</text>
+<text x="620" y="932" text-anchor="middle" class="title">PostgreSQL</text>
+<text x="620" y="974" text-anchor="middle" class="small">Hlavná transakčná DB</text>
+<text x="620" y="1005" text-anchor="middle" class="small">Doménové dáta + Outbox</text>
+<text x="620" y="1048" text-anchor="middle" class="tiny">Private access · backups</text>
+
+<!-- ECS cluster -->
+<rect x="800" y="515" width="1275" height="610" fill="#edf7f2" stroke="#31866c" stroke-width="2.5" rx="20"/>
+<text x="835" y="553" class="section">Amazon ECS Cluster – AWS Fargate</text>
+<text x="835" y="582" class="small">ECS spúšťa a škáluje tasky / kontajnery; infraštruktúrne servery nespravujeme.</text>
+
+<!-- API service -->
+<rect x="830" y="610" width="760" height="475" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" rx="17"/>
+<rect x="830" y="610" width="760" height="55" fill="#dbeafe" rx="17"/>
+<text x="1210" y="646" text-anchor="middle" class="title">ECS Service: dds-api</text>
+<text x="855" y="700" class="body" font-weight="bold">Task(s) → container z image dds_app · command: api</text>
+<text x="855" y="732" class="small">NestJS HTTP API · viac replík podľa záťaže</text>
+<rect x="855" y="758" width="710" height="293" fill="#f8fbff" stroke="#9ab4d6" stroke-width="1.5" rx="13"/>
+<text x="885" y="794" class="title">JEDEN backendový codebase – logické moduly</text>
+<rect x="880" y="818" width="315" height="92" fill="#e9f2ff" stroke="#8eafd9" stroke-width="1.3" rx="10"/>
+<text x="1037" y="850" text-anchor="middle" class="title">Platform Core</text>
+<text x="1037" y="879" text-anchor="middle" class="small">Identity · Tenants · Facilities</text>
+<text x="1037" y="899" text-anchor="middle" class="small">Permissions · Entitlements · Audit</text>
+<rect x="1215" y="818" width="325" height="92" fill="#e8f7ef" stroke="#83b99b" stroke-width="1.3" rx="10"/>
+<text x="1377" y="850" text-anchor="middle" class="title">Client Management</text>
+<text x="1377" y="880" text-anchor="middle" class="small">Klientska identita · pobyty · história</text>
+<rect x="880" y="927" width="205" height="92" fill="#fff5e8" stroke="#d7ae77" stroke-width="1.3" rx="10"/>
+<text x="982" y="961" text-anchor="middle" class="title">Healthcare</text>
+<text x="982" y="991" text-anchor="middle" class="small">Zdravotná agenda</text>
+<rect x="1100" y="927" width="205" height="92" fill="#f4efff" stroke="#b59bdb" stroke-width="1.3" rx="10"/>
+<text x="1202" y="961" text-anchor="middle" class="title">Social Care</text>
+<text x="1202" y="991" text-anchor="middle" class="small">Sociálna agenda</text>
+<rect x="1320" y="927" width="220" height="92" fill="#eff6ff" stroke="#8eafd9" stroke-width="1.3" rx="10"/>
+<text x="1430" y="961" text-anchor="middle" class="title">Facility Mgmt</text>
+<text x="1430" y="991" text-anchor="middle" class="small">Sklad · lieky/materiál · objednávky</text>
+<rect x="880" y="1028" width="660" height="34" fill="#fff7ed" stroke="#d8a46b" stroke-width="1.2" rx="8"/>
+<text x="1210" y="1051" text-anchor="middle" class="small">Document Management – spoločná platformová schopnosť + S3 adapter</text>
+
+<!-- Worker service -->
+<rect x="1615" y="610" width="430" height="475" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" rx="17"/>
+<rect x="1615" y="610" width="430" height="55" fill="#ccfbf1" rx="17"/>
+<text x="1830" y="646" text-anchor="middle" class="title">ECS Service: dds-worker</text>
+<text x="1640" y="700" class="body" font-weight="bold">Task(s) → ten istý image</text>
+<text x="1640" y="731" class="body" font-weight="bold">dds_app · command: worker</text>
+<rect x="1640" y="770" width="380" height="110" fill="#f0fdfa" stroke="#79b9ad" stroke-width="1.4" rx="11"/>
+<text x="1830" y="807" text-anchor="middle" class="title">Outbox Poller</text>
+<text x="1830" y="839" text-anchor="middle" class="small">Číta čakajúce udalosti z PostgreSQL</text>
+<rect x="1640" y="900" width="380" height="125" fill="#f0fdfa" stroke="#79b9ad" stroke-width="1.4" rx="11"/>
+<text x="1830" y="938" text-anchor="middle" class="title">Event Handlers</text>
+<text x="1830" y="970" text-anchor="middle" class="small">Asynchrónne úlohy · retry</text>
+<text x="1830" y="997" text-anchor="middle" class="small">Idempotentné spracovanie</text>
+
+<!-- S3 documents outside VPC but inside AWS -->
+<rect x="860" y="1200" width="890" height="205" fill="#fff9e8" stroke="#d49b31" stroke-width="2.5" rx="19"/>
+<rect x="860" y="1200" width="890" height="48" fill="#ffedc2" rx="19"/>
+<text x="1305" y="1232" text-anchor="middle" class="title">Amazon S3 – private documents bucket</text>
+<text x="900" y="1284" class="body">Binárne súbory: PDF · skeny · obrázky · prílohy</text>
+<text x="900" y="1318" class="small">Block Public Access · šifrovanie · IAM Task Role · lifecycle policy (doladiť)</text>
+<text x="900" y="1352" class="small">Upload/download: browser používa krátkodobé presigned URLs od backendu</text>
+
+<!-- arrows: browser -->
+<path d="M355 290 C395 290 405 300 445 300" class="lineblue"/>
+<text x="400" y="274" class="tiny" text-anchor="middle">web assets</text>
+<path d="M355 375 C420 375 425 650 500 650" class="lineblue"/>
+<text x="407" y="490" class="tiny" text-anchor="middle">HTTPS API</text>
+<!-- ALB to API -->
+<path d="M740 650 L830 650" class="line"/>
+<text x="785" y="630" class="tiny" text-anchor="middle">route /api</text>
+<!-- API and worker to DB -->
+<path d="M830 1010 C790 1010 790 970 740 970" class="line"/>
+<text x="790" y="995" class="tiny" text-anchor="middle">SQL</text>
+<path d="M1615 925 C1450 1145 930 1140 740 1060" class="linegreen"/>
+<text x="1110" y="1138" class="tiny" text-anchor="middle">Worker číta Outbox</text>
+<!-- ECR pulls -->
+<path d="M1030 405 L1030 515" class="line dash"/>
+<path d="M1110 405 C1400 450 1750 430 1830 610" class="line dash"/>
+<text x="1420" y="455" class="tiny" text-anchor="middle">ECS pull rovnakého image dds_app</text>
+<!-- App to S3 docs -->
+<path d="M1450 1085 C1450 1135 1450 1150 1450 1200" class="linegreen"/>
+<text x="1495" y="1155" class="tiny">S3 SDK + IAM</text>
+<!-- Browser direct presigned -->
+<path d="M205 435 C205 1390 470 1410 860 1320" class="lineblue dash"/>
+<rect x="330" y="1304" width="490" height="58" fill="#f7f9fc" stroke="#9bb8d7" stroke-width="1.2" rx="10"/>
+<text x="575" y="1328" text-anchor="middle" class="small">Priamy prenos súboru browser ↔ S3</text>
+<text x="575" y="1349" text-anchor="middle" class="tiny">len cez krátkodobú presigned URL</text>
+
+<!-- operations dotted relations -->
+<path d="M1380 405 C1380 465 1230 475 1230 610" class="line dash"/>
+<path d="M1640 405 C1640 470 1480 480 1480 610" class="line dash"/>
+<path d="M1930 405 L1930 515" class="line dash"/>
+
+<!-- Notes / legend -->
+<rect x="55" y="555" width="300" height="360" fill="#ffffff" stroke="#bdc9d6" stroke-width="1.5" rx="16"/>
+<text x="85" y="595" class="title">Ako čítať diagram</text>
+<line x1="85" y1="635" x2="155" y2="635" stroke="#526579" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="175" y="641" class="small">Synchronný request / data flow</text>
+<line x1="85" y1="685" x2="155" y2="685" stroke="#0f766e" stroke-width="3" marker-end="url(#arrowGreen)"/>
+<text x="175" y="691" class="small">Storage / event flow</text>
+<line x1="85" y1="735" x2="155" y2="735" stroke="#526579" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<text x="175" y="741" class="small">Control / deploy / dočasný prístup</text>
+<text x="85" y="800" class="small">Dôležité:</text>
+<text x="85" y="830" class="small">• moduly nie sú kontajnery</text>
+<text x="85" y="858" class="small">• API a Worker zdieľajú image</text>
+<text x="85" y="886" class="small">• databáza a súbory sú oddelené</text>
+
+<text x="65" y="1515" class="small">Pracovný návrh – región, IAM/IdP, presné security controls, RDS HA a networking sa ešte musia potvrdiť.</text>
+</svg>
