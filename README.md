@@ -1,6 +1,6 @@
 # DSS Platform – High-Level Architecture
 
-**Verzia:** 1.1  
+**Verzia:** 0.1  
 **Stav:** pracovný architektonický baseline  
 **Účel:** stručne opísať hlavné komponenty, technológie a komunikačné a dátové princípy platformy.
 
