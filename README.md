@@ -28,7 +28,7 @@ DSS Platform je multi-tenant SaaS systém pre domovy sociálnych služieb. Prvá
 
 # 1. High-level architektúra
 
-![DSS Platform – High-Level Architecture](diagrams/01-high-level-architecture.svg)
+![DSS Platform – High-Level Architecture](01-high-level-architecture.svg)
 
 ## Komponenty
 
@@ -122,7 +122,7 @@ Document Management bude abstrakciou nad úložiskom. Doménové služby nemajú
 
 # 2. Event a command komunikácia
 
-![DSS Platform – Event and Command Communication](diagrams/02-event-and-command-communication.svg)
+![DSS Platform – Event and Command Communication](02-event-and-command-communication.svg)
 
 ## Komponenty a tok správ
 
@@ -171,7 +171,7 @@ Odporúčaný smer je jeden EventBridge custom bus na prostredie a samostatné S
 
 # 3. Databázová architektúra
 
-![DSS Platform – Database Architecture](diagrams/03-database-architecture.svg)
+![DSS Platform – Database Architecture](03-database-architecture.svg)
 
 ## Komponenty
 
